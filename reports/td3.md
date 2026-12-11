@@ -142,10 +142,12 @@ The two intervals overlap: the 20 questions do not prove that line 6 errs less t
 
 ### Contributions
 
-- **Fabien RAMEL:** [to complete]
-- **Rayan IGUERCHA:** [to complete]
+- **Fabien RAMEL and Rayan IGUERCHA** worked together on every file of the step: the analysis (`analysis.md`, `analysis.py`), the review of Pair A (`review-C.md`), the two cards of slide 3 and `slide3-sources.md`, and the fixes that followed the review of Pair B.
+- **Fabien RAMEL** also pushed the files of the pair to the repository.
 
 ### Next steps
 
 - Measure the routing rule on at least 35 new questions: with zero wrong answers, the upper bound of the interval goes below 10 %.
 - Quantify the cost of the check (exact queries and human answers) and add it to the total cost per question.
+
+**AI contributions:** Claude helped us.

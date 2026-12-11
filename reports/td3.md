@@ -2,6 +2,27 @@
 
 DIA3, Subgroup 4. Pack `2026-12-10-students-6`. All the files of the session are in [`td3/`](../td3/README.md); data of the day copied as received.
 
+## Step 1 - The configuration table (Pair A: Elea SCHOM, Clorie HU)
+
+| Task | Member | Evidence |
+|---|---|---|
+| Ran `build_table.py` on the data of the day and pushed the configuration table | Elea SCHOM | `td3/build_table.py`, `td3/configuration-comparison-en.csv` |
+| Wrote the call computed by hand (C11, 0.00057421 USD) | Elea SCHOM | `td3/README.md`, section "One call computed by hand"; trace line `groq:openai/gpt-oss-120b:C11` in `td1/traces-td1.csv` |
+| Applied the two fixes after review: known subtotal N/A instead of 0, CSV line endings | Elea SCHOM | `td3/build_table.py`; `td3/review-C.md` (finding of Pair C) |
+| Built the table of the modified case (gpt-oss-120b withdrawn) | Elea SCHOM | `td3/modified-case-table.csv`, `python td3/build_table.py --modified` |
+| Checked the prices of the day: date, source, no borrowed price | Clorie HU | `td3/day-prices.csv`; price table in `td3/README.md` |
+| Compared our counts (correct, incorrect, abstentions) with Pair B | Clorie HU | `td3/outcomes.csv` vs `td3/configuration-comparison-en.csv`: identical on the six lines |
+| Wrote the review of Pair B (decision and slides recomputed) | Clorie HU | `td3/review-A.md` |
+
+**Results:**
+- Routing rule p2: 0.00033277 USD per question, 20 of 20.
+- gpt-oss-120b alone: 0.00039060 USD per question.
+- gpt-oss-20b alone: 0.00020182 USD per question.
+- Day model and both quorums: N/A, because these models have no paid route.
+- Modified case: the routing rule costs 0.00035574 USD per question and still gets 20 of 20.
+
+**Checked by another pair:** Pair C recomputed lines 1 and 6 and the call by hand (`td3/review-C.md`).
+
 ## Step 2 - The outcomes and the decision (Pair B: Lydia CHAIB, Quentin PERRIGAULT)
 
 ### Work done
@@ -65,10 +86,70 @@ All the wrong answers are on the questions that filter customers on their age. T
 - Follow the error rate of the routing rule on new questions, not on the 20 that built it.
 - In production: every week, a random sample of real questions checked by an exact query or a person, with the error rate and its 95 % interval, per model version.
 
-## Step 1 - The configuration table (Pair A)
+## Step 3 - The analysis (Pair C: Fabien RAMEL, Rayan IGUERCHA)
 
-To be written by Pair A.
+### Work done
 
-## Step 3 - The analysis (Pair C)
+| Task | Evidence |
+|---|---|
+| Tipping point, 95 % interval, decision re-read at the upper bound, limits | [`analysis.md`](../td3/analysis.md) |
+| Script that reads Pair A's table and prints every figure of the analysis, first table and modified case | [`analysis.py`](../td3/analysis.py); commands `python td3/analysis.py` and `python td3/analysis.py --modified` |
+| Review of Pair A: one cost line recomputed from the raw traces | [`review-C.md`](../td3/review-C.md) |
+| The "Tipping point" and "Uncertainty" cards of slide 3 | [`slides_td3.pptx`](../td3/slides_td3.pptx), slide 3 |
+| Sources of the figures of slide 3, one line per figure | [`slide3-sources.md`](../td3/slide3-sources.md) |
 
-To be written by Pair C.
+### Results
+
+**Tipping point.** Line 6 (our routing rule) against line 1 (gpt-oss-20b alone), moving variable E = cost of one error: 0.00020182 + 2/20 × E = 0.00033277, so **E = 0.0013 USD per error**. Below, gpt-oss-20b alone is cheaper; above, the routing rule is cheaper. A customer figure costs 200 USD per error: far above.
+
+- Against line 2 (gpt-oss-120b alone) there is no tipping point: line 6 has cheaper calls (0.00033277 against 0.00039060) and fewer wrong answers (0 against 1).
+- Lines 3, 4 and 5 have an N/A cost. The known part of line 5 alone, 0.0118483 / 20 = 0.000592 USD per question, is already above line 6.
+
+**Uncertainty.** Line 6 has 0 wrong of 20: 95 % Wilson interval from 0 % to 16.1 %.
+
+| Reading (customer figure, USD per question) | Line 6 | Line 1 | Cheaper |
+|---|---|---|---|
+| Observed rates (0 of 20 and 2 of 20) | 0.00033277 | 20.00020182 | line 6 |
+| Line 6 at its upper bound (16.1 %), line 1 as observed | 32.23 | 20.00 | line 1 |
+| Both at their upper bound (16.1 % and 30.1 %) | 32.23 | 60.21 | line 6 |
+
+The two intervals overlap: the 20 questions do not prove that line 6 errs less than gpt-oss-20b alone. With the exact-query check, a wrong value that is caught costs an abstention (2 USD): 0.32 USD per question at the upper bound.
+
+**Modified case** (gpt-oss-120b withdrawn): line 6 costs 0.00035574 USD per question, the tipping point against line 1 moves to 0.0015 USD per error, the interval does not change (0 wrong of 20). The recommendation does not change.
+
+### What worked, what changed
+
+- Our figures were recomputed by Pair B ([`review-B.md`](../td3/review-B.md)): tipping point, intervals and upper-bound cost confirmed, no error in the figures.
+- We recomputed line 6 of Pair A from the raw rows of `td1/traces-td1.csv` (15 calls of gpt-oss-120b, 5 of gpt-oss-20b): same tokens and same cost, 0.00033277 USD per question.
+- **Our first reading at the upper bound was one-sided** (found by Pair B). It compared line 6 at its upper bound with line 1 at its observed rate and concluded that the decision did not hold, which read as a contradiction of `decision.md`. We added the reading with both lines at their upper bound and the effect of the exact-query check.
+- **Our first `review-C.md` was pushed with an unfinished note between brackets** (found by Pair B). It now says what was found and what was fixed.
+- We found that `build_table.py` wrote CRLF line endings, so a rebuild showed the table as modified on Linux. Fixed by Pair A (commit `61bc3e8`).
+- The script first printed only one reading at the upper bound; it now prints the three readings, so that every figure of `analysis.md` and of slide 3 comes from one command.
+
+### Facts and hypotheses
+
+- Observed: on our 20 questions, line 6 has 0 wrong answers and the lowest known cost; the tipping point against line 1 is 0.0013 USD per error.
+- Hypothesis: line 6 keeps fewer errors than gpt-oss-20b alone on new questions. The intervals overlap and the rule was built on these same questions, so our batch does not show it.
+
+### Limits
+
+- 20 questions, not independent (five families, one database), not drawn from real traffic: no general error rate, no lasting ranking, no guaranteed bound.
+- Line 6 is scored on the questions that built it: its 20 of 20 is optimistic.
+- The reference values exist only on this bench; the day-model lines are replays.
+- The costs of an error and of an abstention are the example values of the lecture.
+- The cost of the check (writing the exact queries, the person who answers on a mismatch) is not quantified.
+- A tipping point could be computed only between lines with a known cost (1, 2 and 6).
+
+### AI assistance
+
+Claude was used to read the assignment, to write `analysis.py`, and to draft `analysis.md`, `review-C.md`, `slide3-sources.md` and the text of the two cards of slide 3. Every figure is printed by `python td3/analysis.py` from Pair A's table and was recomputed by Pair B.
+
+### Contributions
+
+- **Fabien RAMEL:** [to complete]
+- **Rayan IGUERCHA:** [to complete]
+
+### Next steps
+
+- Measure the routing rule on at least 35 new questions: with zero wrong answers, the upper bound of the interval goes below 10 %.
+- Quantify the cost of the check (exact queries and human answers) and add it to the total cost per question.

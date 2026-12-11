@@ -1,6 +1,6 @@
 ﻿# Review A - one decision of Pair B, recomputed by Pair A
 
-Reviewers: Elea SCHOM, Clorie HU (Pair A). Reviewed: Step 2 (Pair B), [`decision.md`](decision.md).
+Reviewers: Elea SCHOM, Clorie HU (Pair A). Reviewed: Step 2 (Pair B), [`decision.md`](decision.md) and [`slides_td3.pptx`](slides_td3.pptx).
 
 ## What we recomputed
 
@@ -12,11 +12,17 @@ Reviewers: Elea SCHOM, Clorie HU (Pair A). Reviewed: Step 2 (Pair B), [`decision
 | Line 5 cannot be cheaper than line 6 | known subtotal 0.0118483 / 20 = 0.00059242 > 0.00033277, before the day model's calls are counted | confirmed |
 | Counts of `outcomes.csv` equal those of our table | compared the six lines (correct, incorrect, abstentions) of the two files | confirmed: identical on the six lines |
 | The check of line 6 adds no call | the exact query is code, not a model call: line 6 keeps 20 attempts in our table | confirmed |
+| Figures of the three slides | compared every figure of `slides_td3.pptx` (rates 19/18/18/15/14/13, prices, totals of lines 1 to 6, E = 0.0013, interval 0 % to 16.1 %) with our table and `decision.md`; checked the causes of slide 1 in the traces (e.g. day model on C18: its SQL keeps only orders placed on the birthday) | confirmed: identical |
 
-## Found and fixed
+## Found
 
-- Nothing wrong in the figures of `decision.md`.
-- We added the sentence of Pair B to the `limitations` column of line 6 of our table (the check of a customer figure is an exact query, for the next model too), so that the table and the decision say the same thing.
+1. No error in the figures of `decision.md` or of the slides.
+2. A missing limit: our routing rule p2 was chosen in TD 2 from the same 20 questions on which it is now evaluated (for each family, the model that was right on these cells). Its 20 of 20 is an in-sample result and is optimistic. Neither slide 3 nor `decision.md` says it.
+
+## Fixed
+
+- Pair A added the sentence of Pair B to the `limitations` column of line 6 of the table (the check of a customer figure is an exact query, for the next model too), so that the table and the decision say the same thing.
 - Line endings of the CSV fixed in `build_table.py` (`lineterminator="\n"`), as asked by Pair C in `review-C.md`.
+- Finding 2: sent to Pair B, to add to the limits of slide 3 and of `decision.md`.
 
-**Status:** the decision recomputed is correct.
+**Status:** the decision and the slides recomputed are correct.

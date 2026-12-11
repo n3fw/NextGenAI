@@ -285,7 +285,7 @@ def main():
     table = build(M120 if args.modified else None)
     out = TD3 / ("modified-case-table.csv" if args.modified else "configuration-comparison-en.csv")
     with out.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=COLUMNS)
+        writer = csv.DictWriter(handle, fieldnames=COLUMNS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(table)
     show = ["configuration", "attempts", "access_failures", "known_usage_attempts", "costed_attempts",

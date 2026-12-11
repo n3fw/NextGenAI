@@ -173,7 +173,7 @@ def cost_block(call_rows, prices):
             "costed_attempts": costed, "coverage": f"{costed}/{len(known)}",
             "input_tokens": tin, "output_tokens": tout,
             "api_equivalent_usd_ex_tax": f"{subtotal:.7f}" if complete else "N/A",
-            "known_subtotal_usd_ex_tax": f"{subtotal:.7f}" if costed else "N/A",
+            "known_subtotal_usd_ex_tax": f"{subtotal:.7f}" if (costed or not known) else "N/A",
             "api_equivalent_per_question_usd_ex_tax": f"{subtotal / 20:.8f}" if complete else "N/A"}
 
 

@@ -45,5 +45,6 @@ This differs from the written rule of TD 2 ([`td2/C-routing/step3-policy.md`](..
 
 ## Limits of this decision
 
+- Our routing rule was chosen from the same 20 questions, so its 20 of 20 is in-sample and optimistic (found by Pair A, [`review-A.md`](review-A.md); also limit 5 of [`analysis.md`](analysis.md)).
 - The frequencies are observations on this batch of 20 questions: 0 wrong of 20 does not mean an error rate of 0 (the interval and the reading at its upper bound are in [`analysis.md`](analysis.md), Pair C).
 - The exact query exists on this test bench because our 20 questions have reference queries; in production, it exists only for the types of question that the team has written in advance.

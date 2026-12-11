@@ -1,0 +1,13 @@
+case,line,configuration,correct,incorrect,abstentions,incorrect_cases,no_answer_cases
+first,1,openai/gpt-oss-20b alone,18,2,0,C02 C11,
+first,2,openai/gpt-oss-120b alone,19,1,0,C17,
+first,3,day model alone (inclusionai/ling-3.0-flash-sante:free),18,2,0,C18 C19,
+first,4,"2-of-3 quorum of TD 2 (120b, north-mini-code, qwen)",16,0,4,,C10 C16 C17 C19
+first,5,"2-of-3 quorum of the day (120b, 20b, day model)",20,0,0,,
+first,6,routing rule of TD 2 (first model of each question),20,0,0,,
+modified,1,openai/gpt-oss-20b alone,18,2,0,C02 C11,
+modified,2,openai/gpt-oss-120b alone,0,0,20,,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11 C12 C13 C14 C15 C16 C17 C18 C19 C20
+modified,3,day model alone (inclusionai/ling-3.0-flash-sante:free),18,2,0,C18 C19,
+modified,4,"2-of-3 quorum of TD 2 (120b, north-mini-code, qwen)",12,0,8,,C02 C08 C10 C11 C15 C16 C17 C19
+modified,5,"2-of-3 quorum of the day (120b, 20b, day model)",16,0,4,,C02 C11 C18 C19
+modified,6,routing rule of TD 2 (first model of each question),20,0,0,,

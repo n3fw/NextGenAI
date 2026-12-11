@@ -270,7 +270,7 @@ def build(withdrawn=None):
                 break
         decided[c] = value
     routing_limit = ("rule p2 (td2/C-routing/step3-policy.md): first model called per family; "
-                     "a check that calls no model adds no call; " + base_limit)
+                     "for a customer figure, the check is an exact reference query (SQL, no model call, no token cost), for the next model too; " + base_limit)
     if withdrawn:
         routing_limit += "; gpt-oss-120b withdrawn: refused call then the rule's next model (20b on F1, F3, F2b; qwen on F2)"
     line("6. our routing rule (p2)", used, "1 model per question", used, call_rows, decided, routing_limit)

@@ -1,3 +1,4 @@
+# Model A (`groq:openai/gpt-oss-120b`)
 
 ## Work done
 
@@ -106,12 +107,13 @@ Both failures are **wrong answers on executed SQL**, not access failures (HTTP 2
 - Complete the other four models' rows and build the models × questions pivot from the long CSV for the plenary.
 - Prepare to explain one instructor-selected trace: its `prompt_sha256` fingerprint, and any missing measurement or retry.
 
+# Model C (`openrouter:cohere/north-mini-code:free`)
 
 ## Work done
 
 | Task | Evidence |
 |---|---|
-| References C01 to C10 written in SQL
+| References C01 to C10 written in SQL | [`reference-td1.csv`](../td1/reference-td1.csv) |
 | Batch C: `openrouter:cohere/north-mini-code:free`, 20 cells | `traces-C.csv`, [`traces-td1.jsonl`](../td1/traces-td1.jsonl) |
 | Cause of every failure of batch C | [`model-question-comparison-en.csv`](../td1/model-question-comparison-en.csv) |
 | Row C of the five-model summary | [`five-model-summary-en.csv`](../td1/five-model-summary-en.csv) |
@@ -154,7 +156,7 @@ All 7 failures concern the age convention; the period and product filters are al
 
 - No public index and no paid route of the exact same model documented (absent from the 2026-09-28 portfolio; OpenRouter catalogue checked 2026-10-14 shows a free route only): N/A.
 
-# Text-to-SQL Benchmark Evaluation Report: Qwen 3.8 27B Model (Groq)
+# Model D (`groq:qwen/qwen3.8-27b`)
 
 ## 1. Context and Objectives
 
@@ -241,7 +243,7 @@ The cross-analysis of the two files revealed several inconsistencies in the summ
 | Task | Evidence |
 |---|---|
 | Batch E: `openrouter:dots-studio/dots-3-note-preview:free`, 20 cells | [`traces-E.csv`](../td1/traces-E.csv), [`traces-td1.jsonl`](../td1/traces-td1.jsonl) |
-| Independent check of the twenty references (Python on the CSV files, no SQL) | `check-references.py` (script not in the repository), [`reference-td1.csv`](../td1/reference-td1.csv) |
+| Independent check of the twenty references (Python on the CSV files, no SQL) | the script used was not committed; the repository holds [`reference-check-td1.ipynb`](../td1/reference-check-td1.ipynb), which recomputes the twenty values in SQL on the read-only database, and [`reference-td1.csv`](../td1/reference-td1.csv) |
 | Merge of the five batches A to E | [`traces-td1.csv`](../td1/traces-td1.csv), [`traces-td1.jsonl`](../td1/traces-td1.jsonl) |
 | Cause of every failure of batch E (and of batches A to D) | [`model-question-comparison-en.csv`](../td1/model-question-comparison-en.csv) |
 | Five-model summary (documented columns and results by family) | [`five-model-summary-en.csv`](../td1/five-model-summary-en.csv) |

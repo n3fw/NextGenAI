@@ -16,6 +16,7 @@ import argparse
 import csv
 import importlib.util
 import json
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -65,6 +66,7 @@ def main():
     parser.add_argument("--traces", type=Path, required=True)
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8")  # the table prints → and ∅: a Windows redirect would fail otherwise
     with args.traces.open(encoding="utf-8", newline="") as handle:
         rows = list(csv.DictReader(handle))
     loaded = kit.load_vote()

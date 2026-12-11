@@ -176,13 +176,30 @@ To be exactly 25 on 2026-12-01, a customer must be born **after 2000-12-01 and o
 
 **M1, `openai/gpt-oss-20b`, returns 0:**
 
-Full query: [`td2/B-consensus/step2.ipynb`](../td2/B-consensus/step2.ipynb), Part 2, cell "M1 Query".
+```sql
+SELECT COALESCE(SUM(o.quantity_product * p.price), 0) AS revenue_cents
+FROM orders o
+JOIN customers c ON o.customer_id = c.customer_id
+JOIN product p ON o.product_id = p.product_id
+WHERE c.birth_date = '2001-12-01';
+```
+
+Run in [`td2/B-consensus/step2.ipynb`](../td2/B-consensus/step2.ipynb), Part 2, cell "M1 Query".
 
 The `WHERE` keeps only one birth date instead of a full year of birth dates. No customer was born on 2001-12-01, so no order is kept.
 
 **M2, `cohere/north-mini-code:free`, returns 0:**
 
-Full query: [`td2/B-consensus/step2.ipynb`](../td2/B-consensus/step2.ipynb), Part 2, cell "M2 Query".
+```sql
+SELECT COALESCE(SUM(o.quantity_product * p.price), 0) AS revenue_cents
+FROM customers c
+JOIN orders o ON c.customer_id = o.customer_id
+JOIN product p ON o.product_id = p.product_id
+WHERE CAST(strftime('%Y-%m-%d', '2026-12-01') AS TEXT) >= c.birth_date
+AND CAST(strftime('%Y-%m-%d', '2026-12-01', '+1 year') AS TEXT) <= c.birth_date;
+```
+
+Run in [`td2/B-consensus/step2.ipynb`](../td2/B-consensus/step2.ipynb), Part 2, cell "M2 Query".
 
 The `WHERE` asks for customers born on or before 2026-12-01 and also on or after 2027-12-01. Nobody can satisfy both conditions, so no row is kept.
 
@@ -192,7 +209,21 @@ The two models reach the same 0 for two different reasons. In both cases, `COALE
 
 M1 and M2 keep no customer, so every customer counted by the reference is missing from them.
 
-Query: [`td2/B-consensus/step2.ipynb`](../td2/B-consensus/step2.ipynb), Part 2, last SQL cell. It gives these results:
+```sql
+SELECT
+    c.customer_id,
+    c.birth_date,
+    COALESCE(SUM(o.quantity_product * p.price), 0) AS revenue_cents
+FROM customers c
+LEFT JOIN orders o ON c.customer_id = o.customer_id
+LEFT JOIN product p ON o.product_id = p.product_id
+WHERE c.birth_date > date('2026-12-01', '-26 years')
+  AND c.birth_date <= date('2026-12-01', '-25 years')
+GROUP BY c.customer_id, c.birth_date
+ORDER BY c.customer_id;
+```
+
+Run in [`td2/B-consensus/step2.ipynb`](../td2/B-consensus/step2.ipynb), Part 2, last SQL cell. It gives these results:
 
 | `customer_id` | `birth_date` | Revenue excl. VAT (cents) |
 |---|---|---|

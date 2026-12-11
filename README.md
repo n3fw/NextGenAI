@@ -15,6 +15,7 @@ Rayan IGUERCHA
 |---|---|
 | Course kit | pack `2026-10-14-students-1` (kit of 14 October 2026) |
 | TD 2 assignment | pack `2026-11-18-students-5` |
+| TD 3 assignment and data of the day | pack `2026-12-10-students-6`; data of the day of 11/12/2026 in [`td3/`](td3/) |
 | Database | `td1/data/boutique.sqlite`, never modified |
 | Database SHA-256 | `0077e235adc2ca647b484e3083c98a6d7cae3ef3655ce366a299caf13398fec2` (matches `td1/data/manifest.json`, checked by `verify-data.py`) |
 | Prompt | kit prompt unchanged, see [`prompts-en.md`](prompts-en.md) |

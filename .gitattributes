@@ -1,0 +1,7 @@
+# Keep the course data byte-identical on every OS, so that verify-data.py
+# finds the hashes of td1/data/manifest.json after a clone on Windows too.
+td1/data/*.csv -text
+td1/schema.sql -text
+td3/day-prices.csv -text
+td3/traces-day-model.csv -text
+td3/traces-day-model.jsonl -text

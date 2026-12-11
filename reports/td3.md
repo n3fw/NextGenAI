@@ -140,10 +140,6 @@ The two intervals overlap: the 20 questions do not prove that line 6 errs less t
 - The cost of the check (writing the exact queries, the person who answers on a mismatch) is not quantified.
 - A tipping point could be computed only between lines with a known cost (1, 2 and 6).
 
-### AI assistance
-
-Claude was used to read the assignment, to write `analysis.py`, and to draft `analysis.md`, `review-C.md`, `slide3-sources.md` and the text of the two cards of slide 3. Every figure is printed by `python td3/analysis.py` from Pair A's table and was recomputed by Pair B.
-
 ### Contributions
 
 - **Fabien RAMEL:** [to complete]

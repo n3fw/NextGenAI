@@ -70,10 +70,10 @@ Total = calls per question + wrong / 20 × 200 + no answer / 20 × 2.
 
 ## Three links followed by another pair
 
-To be filled in by the pair that checks (Pair B): the three figures followed, the value found, the result.
+Followed by Pair B (Lydia CHAIB, Quentin PERRIGAULT), from a copy of the repository at commit `f04f463`.
 
 | Figure followed | Value found at the source | Result |
 |---|---|---|
-| | | |
-| | | |
-| | | |
+| Line 6, 0.00033277 USD per question (traced to the tokens) | `td1/traces-td1.csv`, last attempt of the 15 gpt-oss-120b lines (C01 to C14, C20): 9538 input and 3058 output tokens; of the 5 gpt-oss-20b lines (C15 to C19): 3276 input and 2166 output tokens. `day-prices.csv` file line 2: gpt-oss-120b 0.33 / 0.71, file line 3: gpt-oss-20b 0.17 / 0.36, both 2026-12-02. Total 0.0066554 USD, ÷ 20 = 0.00033277 | found: same tokens, same prices, same value |
+| Line 4, quorum of TD 2: 0 wrong, 4 no answer | `outcomes.csv`, row `first,4`: correct 16, incorrect 0, abstentions 4, no-answer cases C10 C16 C17 C19 | found: same value |
+| 95 % interval of line 6: 0 % to 16.1 % | `python td3/analysis.py`, section 4: "6. our routing rule (p2): 0 of 20 -> 0.0% to 16.1%" | found: same value |
